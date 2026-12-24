@@ -1,0 +1,16 @@
+# Temporary: shows which macOS runners GitHub hands out now. No secrets.
+name: macOS probe
+on:
+  push:
+    branches: [probe/macos-runners]
+permissions: {}
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-26, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m; ls -d /Applications/Xcode_*.app | sort -V | tail -3; xcrun simctl list runtimes | grep iOS | tail -3
